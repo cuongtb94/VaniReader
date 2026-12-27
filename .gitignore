@@ -29,6 +29,11 @@ yarn-error.log*
 
 # local env files
 .env*.local
+/.env
+/.env.production
+/data/
+/backup/
+/config/initial-login.txt
 
 # vercel
 .vercel

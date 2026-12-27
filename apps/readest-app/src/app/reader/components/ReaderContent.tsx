@@ -56,6 +56,7 @@ import HardcoverLinkDialog from './hardcover/HardcoverLinkDialog';
 import PageboundLinkDialog from './pagebound/PageboundLinkDialog';
 import ModalPortal from '@/components/ModalPortal';
 import NotebookTransitionAlert from './notebook/NotebookTransitionAlert';
+import DisguiseMode from '../disguise/DisguiseMode';
 
 /**
  * How long the close path waits for the Notion flush before giving up on it.
@@ -461,11 +462,13 @@ const ReaderContent: React.FC<{ ids?: string; settings: SystemSettings }> = ({ i
   return (
     <div className='reader-content full-height flex'>
       <SideBar />
-      <BooksGrid
-        bookKeys={bookKeys}
-        onCloseBook={handleCloseBook}
-        onGoToLibrary={handleCloseBooksToLibrary}
-      />
+      <DisguiseMode bookTitle={bookData.book.title}>
+        <BooksGrid
+          bookKeys={bookKeys}
+          onCloseBook={handleCloseBook}
+          onGoToLibrary={handleCloseBooksToLibrary}
+        />
+      </DisguiseMode>
       {isSettingsDialogOpen && <SettingsDialog bookKey={settingsDialogBookKey} />}
       {audiobookBookKey && getBookData(audiobookBookKey)?.bookDoc && (
         <AudiobookPairingDialog

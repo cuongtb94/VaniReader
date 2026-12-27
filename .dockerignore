@@ -23,6 +23,11 @@ out
 # Local env files
 docker/.env
 .env*.local
+/.env
+/.env.production
+/data/
+/backup/
+/config/initial-login.txt
 **/.env*.local
 
 # Local credentials and tooling state
